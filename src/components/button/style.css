@@ -17,9 +17,16 @@
 }
 
 .btn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
   color: #0a1119;
   font-size: 1.4rem;
   font-weight: 700;
+}
+
+.btn a span {
+  font-size: 1.6rem;
 }
 
 .btn:focus-within {

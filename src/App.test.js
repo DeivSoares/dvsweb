@@ -20,6 +20,11 @@ test('reveals homepage content when mounted without IntersectionObserver', () =>
 
   render(<Main />);
 
+  expect(screen.getByRole('heading', { name: 'Ideias grandes. Soluções digitais à altura.' })).toBeInTheDocument();
+  const quoteLink = screen.getByRole('link', { name: 'Solicitar um orçamento pelo WhatsApp' });
+  expect(quoteLink).toHaveAttribute('href', expect.stringContaining('https://wa.me/5522992326527?text='));
+  expect(decodeURIComponent(quoteLink.getAttribute('href'))).toContain('solicitar um orçamento');
+  expect(screen.getByRole('link', { name: /Explorar projetos/ })).toHaveAttribute('href', '#projetos');
   expect(screen.getByRole('heading', { name: 'Minhas Stacks' }).closest('.reveal'))
     .toHaveClass('visible');
   expect(screen.getByRole('heading', { name: 'Desenvolvimento Web' })).toBeInTheDocument();

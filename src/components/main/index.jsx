@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import "./style.css";
 import Logo from "../../assets/icons/DvsLogo.png";
-import Perfil from "../../assets/icons/perfil.png";
 import Social from "../social";
 import Button from "../button";
 import Carousel from "../carousel";
@@ -116,34 +115,42 @@ function Main() {
 
       <section className="intro-section" aria-labelledby="hero-title">
         <div className="intro-content reveal fade-in-up">
-          <p className="eyebrow"><span aria-hidden="true"></span> DvS Web · Desenvolvimento digital</p>
-          <h1 id="hero-title">Ideias que ganham <span>forma digital.</span></h1>
-          <h2>Transformando ideias em experiências digitais</h2>
-          <p>
-            A DVS Web é um projeto especializado no desenvolvimento de sites
-            modernos, funcionais e personalizados, com foco em transformar
-            ideias em uma presença digital de qualidade.
-            <br></br>
-            Mais do que criar páginas, buscamos oferecer soluções digitais
-            alinhadas com a visão de cada cliente, prezando pela clareza,
-            eficiência e qualidade em cada entrega.
+          <p className="eyebrow"><span aria-hidden="true"></span> DvS Web · Transformando ideias em experiências digitais</p>
+          <h1 id="hero-title">
+            <span className="hero-title-line">Ideias grandes.</span>
+            <span className="hero-title-line">Soluções digitais</span>
+            <span className="hero-title-line hero-title-accent">à altura.</span>
+          </h1>
+          <p className="hero-description">
+            Sites, sistemas e automações sob medida — criados com estratégia,
+            design e tecnologia para o seu negócio.
           </p>
           <div className="intro-actions">
             <Button />
-            <a className="text-link" href="#servicos">Conheça os serviços <span aria-hidden="true">↓</span></a>
+            <a className="text-link" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <div className="intro-image reveal fade-in-right">
-          <div className="hero-portrait">
-            <div className="portrait-orbit" aria-hidden="true"></div>
-            <img src={Perfil} alt="Deivison Soares" />
-            <span className="portrait-caption">DV<span>S</span> WEB <span>DESENVOLVIMENTO DIGITAL</span></span>
+        <div className="hero-art reveal fade-in" aria-hidden="true">
+          <div className="hero-art-glow"></div>
+          <div className="hero-art-grid"></div>
+          <div className="hero-ring hero-ring-outer">
+            <div className="hero-orbit-spinner">
+              <span className="hero-orbit-point"></span>
+            </div>
           </div>
-          <div className="hero-social">
-            <span>Conecte-se</span>
-            <Social />
+          <div className="hero-ring hero-ring-inner"></div>
+          <div className="hero-core">
+            <img src={Logo} alt="" />
+            <span>DVS</span>
           </div>
+          <div className="hero-tech-label hero-tech-label-top">
+            <span>01</span><strong>SITES · SISTEMAS</strong>
+          </div>
+          <div className="hero-tech-label hero-tech-label-bottom">
+            <span>02</span><strong>AUTOMAÇÃO · EXPERIÊNCIA</strong>
+          </div>
+          <span className="hero-art-caption">SOLUÇÕES DIGITAIS SOB MEDIDA</span>
         </div>
 
         <section className="stacks-section reveal fade-in-up">
