@@ -29,6 +29,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background:
+    radial-gradient(ellipse at 80% 34%, rgba(53, 89, 118, 0.1), transparent 39%),
+    radial-gradient(ellipse at 6% 72%, rgba(48, 69, 87, 0.08), transparent 42%),
     radial-gradient(ellipse at 50% -18%, rgba(86, 124, 160, 0.13), transparent 42%),
     var(--page-bg);
   color: var(--text-primary);
@@ -42,12 +44,26 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
+  transform: translate3d(0, var(--ambient-parallax-y, 0px), 0);
+  will-change: transform;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
   background-size: 8rem 8rem;
   content: "";
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 75%);
+  pointer-events: none;
+}
+
+body::after {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  transform: translate3d(0, calc(var(--ambient-parallax-y, 0px) * -0.55), 0);
+  background:
+    radial-gradient(ellipse at 12% 35%, rgba(76, 116, 149, 0.1), transparent 35%),
+    radial-gradient(ellipse at 88% 72%, rgba(68, 89, 111, 0.09), transparent 38%);
+  content: "";
   pointer-events: none;
 }
 
@@ -88,5 +104,11 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body::before,
+  body::after {
+    transform: none;
+    will-change: auto;
   }
 }

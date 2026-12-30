@@ -18,8 +18,11 @@ function Main() {
       if (animationFrame) return;
 
       animationFrame = window.requestAnimationFrame(() => {
-        const offset = Math.max(-80, -window.scrollY * 0.035);
-        document.documentElement.style.setProperty("--tech-parallax-y", `${offset}px`);
+        const scroll = window.scrollY;
+        const heroOffset = Math.max(-64, -scroll * 0.045);
+        const ambientOffset = Math.max(-24, -scroll * 0.018);
+        document.documentElement.style.setProperty("--hero-parallax-y", `${heroOffset}px`);
+        document.documentElement.style.setProperty("--ambient-parallax-y", `${ambientOffset}px`);
         animationFrame = 0;
       });
     };
@@ -30,7 +33,8 @@ function Main() {
     return () => {
       window.removeEventListener("scroll", updateParallax);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
-      document.documentElement.style.removeProperty("--tech-parallax-y");
+      document.documentElement.style.removeProperty("--hero-parallax-y");
+      document.documentElement.style.removeProperty("--ambient-parallax-y");
     };
   }, []);
 
@@ -106,19 +110,6 @@ function Main() {
 
   return (
     <main className="site-shell" id="inicio">
-      <header className="site-header">
-        <a className="site-brand" href="https://dvsweb.com.br/#/painel/" aria-label="DvS Web — acessar painel">
-          <img src={Logo} alt="" />
-          <span>DvS<span className="brand-accent">.</span>Web</span>
-        </a>
-        <nav className="site-nav" aria-label="Navegação principal">
-          <a href="#servicos">Serviços</a>
-          <a href="#ascend">Ascend</a>
-          <a href="#projetos">Projetos</a>
-        </nav>
-        <a className="header-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
-      </header>
-
       <section className="intro-section" aria-labelledby="hero-title">
         <div className="intro-content reveal fade-in-up">
           <p className="eyebrow"><span aria-hidden="true"></span> DvS Web · Transformando ideias em experiências digitais</p>
@@ -182,10 +173,80 @@ function Main() {
         </section>
       </section>
 
+      <section id="sobre" className="about-section reveal fade-in-up" aria-labelledby="about-title">
+        <div className="about-copy">
+          <span className="section-index">02 / SOBRE A DVS</span>
+          <h2 id="about-title" className="about-title">
+            Mais do que criar páginas.
+            <span>Criamos para a sua realidade.</span>
+          </h2>
+          <p className="about-lead">
+            A DvS Web é um projeto especializado no desenvolvimento de sites
+            modernos, funcionais e personalizados, com foco em transformar
+            ideias em uma presença digital de qualidade.
+          </p>
+          <p className="about-description">
+            Mais do que criar páginas, buscamos oferecer soluções digitais
+            alinhadas com a visão de cada cliente, prezando pela clareza,
+            eficiência e qualidade em cada entrega.
+          </p>
+        </div>
+
+        <div
+          className="about-diagram reveal scale-in"
+          role="img"
+          aria-label="A partir da sua ideia, a DvS desenvolve sites, sistemas e automações sob medida."
+        >
+          <div className="about-diagram-grid"></div>
+          <div className="about-diagram-topline">
+            <span>IDEIA → SOLUÇÃO</span>
+            <span>DVS · 01—03</span>
+          </div>
+          <svg className="about-diagram-connectors" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="about-connector-gradient" x1="0" x2="1">
+                <stop offset="0%" stopColor="#89b3d9" stopOpacity="0.08" />
+                <stop offset="50%" stopColor="#89b3d9" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#89b3d9" stopOpacity="0.08" />
+              </linearGradient>
+            </defs>
+            <path d="M300 194 C240 212 158 235 100 318 M300 194 V318 M300 194 C360 212 442 235 500 318" />
+          </svg>
+          <div className="about-diagram-core">
+            <img src={Logo} alt="" />
+            <span>SUA IDEIA</span>
+          </div>
+          <div className="about-diagram-nodes">
+            <div><span>01</span><strong>Sites</strong></div>
+            <div><span>02</span><strong>Sistemas</strong></div>
+            <div><span>03</span><strong>Automações</strong></div>
+          </div>
+          <span className="about-diagram-caption">ALINHADO À SUA VISÃO</span>
+        </div>
+
+        <div className="about-principles">
+          <article>
+            <span>01 / PERSONALIZAÇÃO</span>
+            <h3>Sob medida</h3>
+            <p>Soluções alinhadas à visão e às necessidades de cada cliente.</p>
+          </article>
+          <article>
+            <span>02 / CRIATIVIDADE + TECNOLOGIA</span>
+            <h3>Ideias com propósito</h3>
+            <p>Tecnologia e criatividade a serviço de experiências digitais.</p>
+          </article>
+          <article>
+            <span>03 / QUALIDADE</span>
+            <h3>Cuidado em cada entrega</h3>
+            <p>Clareza e eficiência, sem perder de vista o que importa.</p>
+          </article>
+        </div>
+      </section>
+
       <section id="servicos" className="services-section reveal fade-in-up" aria-labelledby="services-title">
         <div className="section-heading">
           <div>
-            <span className="section-index">02 / O QUE FAZEMOS</span>
+            <span className="section-index">03 / O QUE FAZEMOS</span>
             <h3 id="services-title">Serviços</h3>
           </div>
           <p>Soluções digitais pensadas para as necessidades do seu negócio.</p>
@@ -193,7 +254,7 @@ function Main() {
         <div className="services-grid">
           {services.map((service, index) => (
             <article
-              className={`service-card${index === 0 ? " service-card-featured" : ""}`}
+              className={`service-card${index === 0 ? " service-card-featured" : ""} reveal fade-in-up`}
               key={service.title}
             >
               <div className="service-card-header">
@@ -225,7 +286,7 @@ function Main() {
       <section id="ascend" className="management-showcase reveal fade-in-up" aria-labelledby="management-title">
         <div className="management-showcase-inner">
           <div className="management-copy">
-            <p className="management-kicker">ASCEND · GESTÃO INTELIGENTE</p>
+            <p className="management-kicker">04 / ASCEND · GESTÃO INTELIGENTE</p>
             <h2 id="management-title">Conheça o <span>Ascend</span></h2>
             <p className="management-description">
               O sistema de gestão da DvS Web para conectar as áreas da operação.
@@ -295,7 +356,7 @@ function Main() {
       <section id="projetos" className="projects reveal fade-in-up" aria-labelledby="projects-title">
         <div className="section-heading">
           <div>
-            <span className="section-index">03 / TRABALHOS</span>
+            <span className="section-index">05 / TRABALHOS</span>
             <h3 id="projects-title">Projetos selecionados</h3>
           </div>
           <p>Alguns projetos e soluções desenvolvidos pela DvS Web.</p>
@@ -305,7 +366,7 @@ function Main() {
 
       <section id="contato" className="contact-section reveal fade-in-up" aria-labelledby="contact-title">
         <div className="contact-copy">
-          <span className="section-index">04 / CONTATO</span>
+          <span className="section-index">06 / CONTATO</span>
           <h2 id="contact-title">Vamos desenvolver <span>seu projeto?</span></h2>
           <p>
             Se você tem uma ideia rodando aí na cabeça, chegou a hora de fazer
