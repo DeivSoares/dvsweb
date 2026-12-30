@@ -70,31 +70,37 @@ function Main() {
       icon: "</>",
       title: "Desenvolvimento Web",
       description: "Sites modernos e responsivos, criados para apresentar sua marca e atender às necessidades do seu negócio.",
+      benefit: "Uma presença digital clara e responsiva para apresentar sua marca.",
     },
     {
       icon: "↻",
       title: "Manutenção de Sites",
       description: "Correções, atualizações e melhorias para manter seu site seguro, atualizado e funcionando bem.",
+      benefit: "Mais segurança, atualização e estabilidade no dia a dia.",
     },
     {
       icon: "⚙",
       title: "Manutenção de Sistemas",
       description: "Correção de erros, atualização e aprimoramento de funcionalidades em sistemas web para manter processos confiáveis e eficientes.",
+      benefit: "Sistemas mais confiáveis e eficientes para sustentar seus processos.",
     },
     {
       icon: "▦",
       title: "Desenvolvimento de Sistemas de Gestão",
       description: "Painéis administrativos personalizados para reunir clientes, financeiro, usuários e operações em um só lugar, com estrutura inspirada em ERPs.",
+      benefit: "Mais organização, com dados e operação reunidos em um painel.",
     },
     {
       icon: "✦",
       title: "Consultoria Web",
       description: "Orientação para definir estratégias, tecnologias e próximos passos no desenvolvimento de sites e sistemas alinhados aos objetivos do seu negócio.",
+      benefit: "Clareza para escolher tecnologias e definir os próximos passos.",
     },
     {
-      icon: "🤖",
+      icon: "⌘",
       title: "Bots Personalizados para Discord",
       description: "Bots sob medida para automatizar tarefas, organizar sua comunidade e criar experiências exclusivas no Discord.",
+      benefit: "Automatizar tarefas e organizar a comunidade com soluções sob medida.",
     },
   ];
 
@@ -185,11 +191,21 @@ function Main() {
           <p>Soluções digitais pensadas para as necessidades do seu negócio.</p>
         </div>
         <div className="services-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <span className="service-icon" aria-hidden="true">{service.icon}</span>
+          {services.map((service, index) => (
+            <article
+              className={`service-card${index === 0 ? " service-card-featured" : ""}`}
+              key={service.title}
+            >
+              <div className="service-card-header">
+                <span className="service-number">0{index + 1} / 06</span>
+                <span className="service-icon" aria-hidden="true">{service.icon}</span>
+              </div>
               <h4>{service.title}</h4>
-              <p>{service.description}</p>
+              <p className="service-description">{service.description}</p>
+              <div className="service-benefit">
+                <span>BENEFÍCIO</span>
+                <p>{service.benefit}</p>
+              </div>
               <a
                 className="service-contact"
                 href={`https://wa.me/5522992326527?text=${encodeURIComponent(
@@ -199,7 +215,7 @@ function Main() {
                 rel="noopener noreferrer"
                 aria-label={`Tenho interesse em ${service.title} pelo WhatsApp`}
               >
-                Tenho interesse <span aria-hidden="true">↗</span>
+                Falar sobre o serviço <span aria-hidden="true">↗</span>
               </a>
             </article>
           ))}
