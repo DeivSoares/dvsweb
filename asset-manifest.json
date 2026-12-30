@@ -1,17 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.ed57ab08.css",
-    "main.js": "/static/js/main.7a66090c.js",
+    "main.css": "/static/css/main.094f2fa0.css",
+    "main.js": "/static/js/main.a4b65f71.js",
     "static/js/453.8ba4dbe5.chunk.js": "/static/js/453.8ba4dbe5.chunk.js",
     "static/media/playpt.png": "/static/media/playpt.3bbec10411569f39cd7c.png",
     "static/media/elementalpt.png": "/static/media/elementalpt.f8deec4593240548cd5d.png",
     "static/media/psicoterapia2.png": "/static/media/psicoterapia2.b1d91ddc0427d28ab22d.png",
-    "static/media/bg.png": "/static/media/bg.b07e1906f2d9852243fe.png",
+    "static/media/perfil.png": "/static/media/perfil.4e4d1f5bcb2d2afe5379.png",
     "static/media/DvsLogo.png": "/static/media/DvsLogo.18e68bc5889865b8e962.png",
+    "static/media/perfil4.png": "/static/media/perfil4.66a7b0c7c84b9cc52471.png",
     "static/media/sistematkt.png": "/static/media/sistematkt.635f6eb45da94bad704e.png",
     "static/media/perfil2.png": "/static/media/perfil2.67f59372c7fae7f5a6b9.png",
     "static/media/FuriosaPeds.png": "/static/media/FuriosaPeds.cff2be587a408c2494cb.png",
-    "static/media/perfil.png": "/static/media/perfil.539174ba931caa175fb7.png",
+    "static/media/perfil3.png": "/static/media/perfil3.539174ba931caa175fb7.png",
     "static/media/MinaPeds.png": "/static/media/MinaPeds.868b2488f268ae3ad3cd.png",
     "static/media/NodeJS.png": "/static/media/NodeJS.d980d9636ace07ad3dde.png",
     "static/media/Git.png": "/static/media/Git.0466507c4b9f6644df88.png",
@@ -24,12 +25,12 @@
     "static/media/HTML.png": "/static/media/HTML.ff3cf75e3b7cbb4ea77c.png",
     "static/media/GitHub.png": "/static/media/GitHub.eccaac2d375580ce9b41.png",
     "index.html": "/index.html",
-    "main.ed57ab08.css.map": "/static/css/main.ed57ab08.css.map",
-    "main.7a66090c.js.map": "/static/js/main.7a66090c.js.map",
+    "main.094f2fa0.css.map": "/static/css/main.094f2fa0.css.map",
+    "main.a4b65f71.js.map": "/static/js/main.a4b65f71.js.map",
     "453.8ba4dbe5.chunk.js.map": "/static/js/453.8ba4dbe5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.ed57ab08.css",
-    "static/js/main.7a66090c.js"
+    "static/css/main.094f2fa0.css",
+    "static/js/main.a4b65f71.js"
   ]
 }
