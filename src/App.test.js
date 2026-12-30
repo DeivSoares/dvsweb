@@ -1,6 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import Main from './components/main';
+import Carousel from './components/carousel';
 import ContactForm from './components/contactform/contactform';
+
+test('navigates through projects with the carousel controls', () => {
+  render(<Carousel />);
+
+  expect(screen.getByRole('group', { name: '1 de 6: Psicoterapia Ativa' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Próximo projeto' }));
+
+  expect(screen.getByRole('group', { name: /2 de 6: Elemental Wiki/ })).toBeInTheDocument();
+});
 
 test('reveals homepage content when mounted without IntersectionObserver', () => {
   const originalIntersectionObserver = global.IntersectionObserver;

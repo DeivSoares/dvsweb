@@ -1,10 +1,29 @@
 .social-links {
   display: flex;
-  gap: 2rem;
+  align-items: center;
+  gap: 1.4rem;
 }
 
 .social-links a {
-  color: var(--blue-logo);
-  text-decoration: none;
-  transition: color 0.3s;
+  display: grid;
+  width: 3.8rem;
+  height: 3.8rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: #b7c8d8;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(137, 179, 217, 0.45);
+  background: rgba(137, 179, 217, 0.09);
+  color: var(--accent);
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

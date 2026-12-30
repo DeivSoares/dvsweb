@@ -4,7 +4,6 @@ import Logo from "../../assets/icons/DvsLogo.png";
 import Perfil from "../../assets/icons/perfil.png";
 import Social from "../social";
 import Button from "../button";
-import ProjetosData from "../projetos/projetosData";
 import Carousel from "../carousel";
 import ContactForm from "../contactform/contactform";
 import { initRevealAnimations } from "../../reveal";
@@ -101,22 +100,24 @@ function Main() {
   ];
 
   return (
-    <main>
-      <section className="intro-section">
-        <div className="intro-background"></div>
-        <div className="intro-content reveal fade-in-up">
-          <h1
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: "1rem",
-            }}
-          >
-            <a href="https://dvsweb.com.br/#/painel/"><img src={Logo} alt="" style={{ width: "5rem" }} /></a>
-            DVS WEB
-          </h1>
+    <main className="site-shell" id="inicio">
+      <header className="site-header">
+        <a className="site-brand" href="https://dvsweb.com.br/#/painel/" aria-label="DvS Web — acessar painel">
+          <img src={Logo} alt="" />
+          <span>DvS<span className="brand-accent">.</span>Web</span>
+        </a>
+        <nav className="site-nav" aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#ascend">Ascend</a>
+          <a href="#projetos">Projetos</a>
+        </nav>
+        <a className="header-contact" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+      </header>
 
+      <section className="intro-section" aria-labelledby="hero-title">
+        <div className="intro-content reveal fade-in-up">
+          <p className="eyebrow"><span aria-hidden="true"></span> DvS Web · Desenvolvimento digital</p>
+          <h1 id="hero-title">Ideias que ganham <span>forma digital.</span></h1>
           <h2>Transformando ideias em experiências digitais</h2>
           <p>
             A DVS Web é um projeto especializado no desenvolvimento de sites
@@ -127,16 +128,29 @@ function Main() {
             alinhadas com a visão de cada cliente, prezando pela clareza,
             eficiência e qualidade em cada entrega.
           </p>
+          <div className="intro-actions">
+            <Button />
+            <a className="text-link" href="#servicos">Conheça os serviços <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
 
         <div className="intro-image reveal fade-in-right">
-          <img src={Perfil} alt="Imagem de Perfil Deivison Soares" />
-          <Social />
-          <Button />
+          <div className="hero-portrait">
+            <div className="portrait-orbit" aria-hidden="true"></div>
+            <img src={Perfil} alt="Deivison Soares" />
+            <span className="portrait-caption">DV<span>S</span> WEB <span>DESENVOLVIMENTO DIGITAL</span></span>
+          </div>
+          <div className="hero-social">
+            <span>Conecte-se</span>
+            <Social />
+          </div>
         </div>
 
         <section className="stacks-section reveal fade-in-up">
-          <h3>Minhas Stacks</h3>
+          <div className="stacks-heading">
+            <span className="section-index">01 / TECNOLOGIA</span>
+            <h3>Minhas Stacks</h3>
+          </div>
           <div className="stacks-grid">
             {stacks.map((stack, index) => (
               <div key={index} className="stack-item">
@@ -155,8 +169,14 @@ function Main() {
         </section>
       </section>
 
-      <section className="services-section reveal fade-in-up" aria-labelledby="services-title">
-        <h3 id="services-title">Serviços</h3>
+      <section id="servicos" className="services-section reveal fade-in-up" aria-labelledby="services-title">
+        <div className="section-heading">
+          <div>
+            <span className="section-index">02 / O QUE FAZEMOS</span>
+            <h3 id="services-title">Serviços</h3>
+          </div>
+          <p>Soluções digitais pensadas para as necessidades do seu negócio.</p>
+        </div>
         <div className="services-grid">
           {services.map((service) => (
             <article className="service-card" key={service.title}>
@@ -179,7 +199,7 @@ function Main() {
         </div>
       </section>
 
-      <section className="management-showcase reveal fade-in-up" aria-labelledby="management-title">
+      <section id="ascend" className="management-showcase reveal fade-in-up" aria-labelledby="management-title">
         <div className="management-showcase-inner">
           <div className="management-copy">
             <p className="management-kicker">ASCEND · GESTÃO INTELIGENTE</p>
@@ -249,22 +269,28 @@ function Main() {
         </div>
       </section>
 
-      <section className="projects reveal fade-in-up">
-        <h3>Empresas que confiaram na DVS WEB</h3>
+      <section id="projetos" className="projects reveal fade-in-up" aria-labelledby="projects-title">
+        <div className="section-heading">
+          <div>
+            <span className="section-index">03 / TRABALHOS</span>
+            <h3 id="projects-title">Projetos selecionados</h3>
+          </div>
+          <p>Alguns projetos e soluções desenvolvidos pela DvS Web.</p>
+        </div>
         <Carousel />
       </section>
 
-      <section className="contact reveal fade-in-up">
-        <h2>Contato</h2>
-        <h3>
-          Vamos <span>Desenvolver</span> Seu Projeto?
-        </h3>
-        <p>
-          Se você tem uma ideia rodando aí na cabeça, chegou a hora de fazer
-          acontecer. Me chama, conta o que você quer construir e vamos juntos
-          transformar isso em algo real, funcional e que dá resultado.
-        </p>
-        <Social />
+      <section id="contato" className="contact-section reveal fade-in-up" aria-labelledby="contact-title">
+        <div className="contact-copy">
+          <span className="section-index">04 / CONTATO</span>
+          <h2 id="contact-title">Vamos desenvolver <span>seu projeto?</span></h2>
+          <p>
+            Se você tem uma ideia rodando aí na cabeça, chegou a hora de fazer
+            acontecer. Me chama, conta o que você quer construir e vamos juntos
+            transformar isso em algo real, funcional e que dá resultado.
+          </p>
+          <Social />
+        </div>
         <ContactForm />
       </section>
 
@@ -345,7 +371,9 @@ function Main() {
       </section>
 
       <footer>
+        <a className="footer-brand" href="#inicio">DvS<span>.</span>Web</a>
         <p>&copy; 2023-2026 DVS WEB. Todos os direitos reservados.</p>
+        <a href="#inicio">Voltar ao início ↑</a>
       </footer>
     </main>
   );

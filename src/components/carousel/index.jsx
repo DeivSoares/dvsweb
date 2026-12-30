@@ -1,63 +1,124 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import "./style.css";
 import ProjetosData from "../projetos/projetosData";
 
 function Carousel() {
-    const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const prefersReducedMotion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
 
-    const nextSlide = () => {
-        setCurrentIndex((prev) => (prev + 1) % ProjetosData.length);
-    };
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return undefined;
 
-    const prevSlide = () => {
-        setCurrentIndex((prev) =>
-            prev === 0 ? ProjetosData.length - 1 : prev - 1
-        );
-    };
+    const interval = window.setInterval(() => {
+      setCurrentIndex((index) => (index + 1) % ProjetosData.length);
+    }, 5000);
 
-    // 🔥 AUTOPLAY
-    useEffect(() => {
-        const interval = setInterval(() => {
-            nextSlide();
-        }, 3000); // troca a cada 3s
+    return () => window.clearInterval(interval);
+  }, [isPaused, prefersReducedMotion]);
 
-        return () => clearInterval(interval); // limpa quando desmontar
-    }, []);
-    // Pausar ao passar mouse
-    const [isPaused, setIsPaused] = useState(false);
+  const showPrevious = () => {
+    setCurrentIndex((index) => (index === 0 ? ProjetosData.length - 1 : index - 1));
+  };
 
-    useEffect(() => {
-        if (isPaused) return;
+  const showNext = () => {
+    setCurrentIndex((index) => (index + 1) % ProjetosData.length);
+  };
 
-        const interval = setInterval(() => {
-            setCurrentIndex((prev) => (prev + 1) % ProjetosData.length);
-        }, 3000);
+  const pauseOnFocus = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(true);
+  };
 
-        return () => clearInterval(interval);
-    }, [isPaused]);
+  const resumeOnBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+  };
 
-    return (
-        <div className="carousel" onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}>
-            {/* <button className="prev" onClick={prevSlide}>‹</button> */}
-
-            <div
-                className="carousel-track"
-                style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+  return (
+    <>
+      <div
+        className="carousel"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Projetos da DvS Web"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocus={pauseOnFocus}
+        onBlur={resumeOnBlur}
+      >
+        <div
+          className="carousel-track"
+          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+        >
+          {ProjetosData.map((projeto, index) => (
+            <article
+              key={projeto.title}
+              className="carousel-card"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} de ${ProjetosData.length}: ${projeto.title}`}
+              aria-hidden={index !== currentIndex}
+              inert={index !== currentIndex}
             >
-                {ProjetosData.map((projeto, index) => (
-                    <div key={index} className="carousel-card">
-                        <img src={projeto.image} alt={projeto.title} />
-                        {/* <h4>{projeto.title}</h4> */}
-                        {/* <p>{projeto.description}</p> 
-                         <a href={projeto.link} target="_blank" rel="noreferrer">Ver projeto</a> */}
-                    </div>
-                ))}
-            </div>
-
-            {/* <button className="next" onClick={nextSlide}>›</button> */}
+              <div className="carousel-image">
+                <img src={projeto.image} alt={projeto.title} />
+              </div>
+              <div className="carousel-copy">
+                <span className="carousel-project-index">
+                  PROJETO {String(index + 1).padStart(2, "0")} / {String(ProjetosData.length).padStart(2, "0")}
+                </span>
+                <h4>{projeto.title}</h4>
+                <p>{projeto.description}</p>
+                {projeto.link !== "#" && (
+                  <a
+                    className="carousel-project-link"
+                    href={projeto.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver projeto <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-    );
+      </div>
+      <div className="carousel-controls">
+        <div className="carousel-dots" role="group" aria-label="Selecionar projeto">
+          {ProjetosData.map((projeto, index) => (
+            <button
+              key={projeto.title}
+              className="carousel-dot"
+              type="button"
+              aria-label={`Mostrar projeto ${index + 1}: ${projeto.title}`}
+              aria-current={index === currentIndex}
+              onClick={() => setCurrentIndex(index)}
+            />
+          ))}
+        </div>
+        <div className="carousel-arrows">
+          <button
+            className="carousel-control"
+            type="button"
+            aria-label="Projeto anterior"
+            onClick={showPrevious}
+          >
+            ←
+          </button>
+          <button
+            className="carousel-control"
+            type="button"
+            aria-label="Próximo projeto"
+            onClick={showNext}
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default Carousel;
